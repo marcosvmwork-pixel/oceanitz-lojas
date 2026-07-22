@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oceanitz | Loja Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#031c31;color:#fff;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 5%;background:rgba(0,20,38,.75);
+ backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.08)
+}
+.logo{font-size:1.7rem;font-weight:700;letter-spacing:2px}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{color:#dff6ff;transition:.3s}
+.nav-links a:hover{color:#35c8ff}
+.cart-btn{
+ background:#08a9e8;color:white;padding:10px 18px;border-radius:30px;
+ transition:.3s;position:relative
+}
+.cart-btn:hover{transform:scale(1.05);background:#008ed0}
+.cart-count{
+ position:absolute;top:-8px;right:-7px;background:#ff4d6d;
+ width:22px;height:22px;border-radius:50%;font-size:12px;
+ display:grid;place-items:center
+}
+
+.hero{
+ min-height:100vh;padding:130px 7% 70px;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#00345a,#006fa8 55%,#00a9df)
+}
+.hero:before{
+ content:"";position:absolute;width:600px;height:600px;border-radius:50%;
+ background:rgba(255,255,255,.08);right:-150px;top:-150px;
+ animation:float 7s ease-in-out infinite
+}
+.hero-content{max-width:650px;position:relative;z-index:2;animation:fadeUp 1s ease}
+.hero h1{font-size:clamp(3rem,8vw,6.5rem);line-height:1;letter-spacing:3px}
+.hero h1 span{color:#8be8ff}
+.hero p{font-size:1.15rem;line-height:1.8;color:#e2f8ff;margin:25px 0 35px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.btn{
+ padding:14px 28px;border-radius:35px;background:#fff;color:#00618e;
+ font-weight:600;transition:.3s;box-shadow:0 12px 30px rgba(0,0,0,.2)
+}
+.btn:hover{transform:translateY(-4px) scale(1.03)}
+.btn-primary{background:#04b7f4;color:#fff}
+.hero-bottle{
+ position:absolute;right:10%;bottom:7%;font-size:12rem;
+ filter:drop-shadow(0 25px 30px rgba(0,0,0,.3));
+ animation:float 4s ease-in-out infinite
+}
+
+section{padding:90px 6%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:2.6rem}
+.section-title p{color:#a9d9ea;margin-top:10px}
+
+.products-section{background:#021522}
+.carousel-wrap{max-width:1200px;margin:auto;position:relative}
+.carousel{
+ display:flex;gap:25px;overflow-x:auto;scroll-behavior:smooth;
+ scrollbar-width:none;padding:15px 5px 30px
+}
+.carousel::-webkit-scrollbar{display:none}
+.product{
+ min-width:280px;flex:1;background:linear-gradient(145deg,#fff,#dff7ff);
+ color:#062033;border-radius:25px;overflow:hidden;
+ box-shadow:0 15px 35px rgba(0,0,0,.25);transition:.4s
+}
+.product:hover{transform:translateY(-12px);box-shadow:0 25px 50px rgba(0,180,255,.25)}
+.product-img{
+ height:230px;display:grid;place-items:center;font-size:7rem;
+ background:linear-gradient(135deg,#bceeff,#55c9f2)
+}
+.product-info{padding:22px}
+.product-info h3{font-size:1.25rem}
+.product-info p{font-size:.9rem;color:#527080;margin:8px 0 15px;min-height:45px}
+.price{font-size:1.35rem;font-weight:700;color:#0078ac;margin-bottom:15px}
+.product-actions{display:flex;gap:10px}
+.add-btn,.details-btn{
+ flex:1;padding:11px;border-radius:25px;font-weight:600;transition:.3s
+}
+.add-btn{background:#008fd0;color:#fff}
+.details-btn{background:#d7f3fc;color:#00658c}
+.add-btn:hover,.details-btn:hover{transform:scale(1.04)}
+
+.carousel-controls{display:flex;justify-content:center;gap:12px;margin-top:5px}
+.arrow{
+ width:48px;height:48px;border-radius:50%;background:#08a9e8;color:#fff;
+ font-size:1.3rem;transition:.3s
+}
+.arrow:hover{transform:scale(1.1);background:#0078ac}
+
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto
+}
+.feature{
+ padding:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+ border-radius:20px;text-align:center;transition:.4s
+}
+.feature:hover{transform:translateY(-8px);background:rgba(0,170,230,.12)}
+.feature-icon{font-size:2.5rem;margin-bottom:15px}
+.feature p{color:#a9d9ea;margin-top:10px;line-height:1.6}
+
+.promo{
+ margin:30px 6%;padding:70px 30px;text-align:center;border-radius:30px;
+ background:linear-gradient(135deg,#00a9df,#00588b);overflow:hidden;position:relative
+}
+.promo h2{font-size:2.7rem}
+.promo p{margin:15px 0 25px;color:#e5faff}
+
+footer{padding:35px;text-align:center;background:#01111e;color:#8fbccc}
+
+.whatsapp{
+ position:fixed;right:22px;bottom:22px;z-index:900;
+ background:#25d366;color:#fff;padding:14px 20px;border-radius:40px;
+ box-shadow:0 8px 25px rgba(0,0,0,.3);transition:.3s
+}
+.whatsapp:hover{transform:scale(1.08)}
+
+.cart-overlay{
+ position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2000;
+ opacity:0;visibility:hidden;transition:.3s
+}
+.cart-overlay.active{opacity:1;visibility:visible}
+.cart{
+ position:absolute;right:0;top:0;height:100%;width:min(430px,100%);
+ background:#f4fcff;color:#062033;padding:25px;
+ transform:translateX(100%);transition:.4s;display:flex;flex-direction:column
+}
+.cart-overlay.active .cart{transform:translateX(0)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close-cart{background:#dff4fa;width:40px;height:40px;border-radius:50%;font-size:1.3rem}
+.cart-items{flex:1;overflow-y:auto}
+.cart-item{
+ display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;
+ padding:15px 0;border-bottom:1px solid #cde4ec
+}
+.cart-item-img{width:60px;height:60px;border-radius:12px;background:#bceeff;display:grid;place-items:center;font-size:2rem}
+.cart-item h4{font-size:.95rem}
+.cart-item small{color:#5c7782}
+.qty{display:flex;align-items:center;gap:7px;margin-top:6px}
+.qty button{width:25px;height:25px;border-radius:50%;background:#d6f1f9}
+.remove{color:#e54861;background:none;font-size:.8rem;margin-top:5px}
+.cart-footer{border-top:1px solid #cde4ec;padding-top:18px}
+.total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:700;margin-bottom:15px}
+.checkout{
+ width:100%;padding:15px;border-radius:30px;background:#25d366;color:#fff;font-weight:700
+}
+.empty{text-align:center;color:#66808b;padding:50px 10px}
+
+.modal{
+ position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2500;
+ display:none;place-items:center;padding:20px
+}
+.modal.active{display:grid}
+.modal-box{
+ width:min(550px,100%);background:#fff;color:#062033;border-radius:25px;
+ padding:30px;position:relative;animation:zoom .3s ease
+}
+.modal-close{position:absolute;right:18px;top:18px;background:#e7f6fa;width:38px;height:38px;border-radius:50%}
+.modal-product-img{
+ height:200px;border-radius:18px;background:#bceeff;display:grid;place-items:center;font-size:7rem;margin-bottom:20px
+}
+.modal-box p{color:#58717c;line-height:1.7;margin:12px 0 20px}
+
+.reveal{opacity:0;transform:translateY(50px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes zoom{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+@media(max-width:800px){
+ .nav-links a{display:none}
+ .hero{padding-top:120px}
+ .hero-bottle{opacity:.2;right:5%;font-size:10rem}
+ .features{grid-template-columns:1fr}
+ .product{min-width:260px}
+}
+
+/* IMAGENS DOS PRODUTOS */
+.product-img{height:250px;padding:15px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0b4265 0%,#031522 75%)}
+.product-img img{width:100%;height:100%;object-fit:contain;transition:transform .45s ease;filter:drop-shadow(0 15px 18px rgba(0,0,0,.55))}
+.product:hover .product-img img{transform:scale(1.08) translateY(-6px)}
+
+/* BANNER COM ARARAS */
+.hero-bottle{position:absolute;right:0;bottom:0;width:min(58vw,900px);height:80%;font-size:0;animation:none;z-index:1;pointer-events:none}
+.hero-bottle img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:30px 0 0 30px;opacity:.92}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,52,90,1) 0%,rgba(0,52,90,.88) 35%,rgba(0,52,90,.15) 75%,rgba(0,20,35,.25) 100%);pointer-events:none}
+.hero-content{z-index:3}
+@media(max-width:800px){.hero-bottle{width:100%;height:55%;bottom:0;opacity:.45}.hero-bottle img{border-radius:0}.hero:after{background:linear-gradient(180deg,rgba(0,52,90,.92) 0%,rgba(0,52,90,.72) 55%,rgba(0,20,35,.75) 100%)}}
+
+/* CARRINHO */
+.cart-item-img{overflow:hidden;padding:5px}
+.cart-item-img img{width:100%;height:100%;object-fit:contain}
+
+/* MODAL */
+.modal-product-img{padding:10px;overflow:hidden}
+.modal-product-img img{width:100%;height:100%;object-fit:contain}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">OCEANITZ</div>
+ <div class="nav-links">
+  <a href="#inicio">Início</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#beneficios">Benefícios</a>
+  <button class="cart-btn" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
+ </div>
+</nav>
+
+<header class="hero" id="inicio">
+ <div class="hero-content">
+  <h1>Pureza <span>Oceanitz</span></h1>
+  <p>Descubra uma nova experiência de hidratação. Produtos pensados para levar qualidade, frescor e praticidade para o seu dia a dia.</p>
+  <div class="hero-buttons">
+   <a href="#produtos" class="btn btn-primary">Ver produtos</a>
+   <button class="btn" onclick="openCart()">Abrir carrinho</button>
+  </div>
+ </div>
+</header>
+
+<section class="products-section reveal" id="produtos">
+ <div class="section-title">
+  <h2>Nossos Produtos</h2>
+  <p>Escolha seu produto favorito e adicione ao carrinho.</p>
+ </div>
+
+ <div class="carousel-wrap">
+  <div class="carousel" id="carousel"></div>
+  <div class="carousel-controls">
+   <button class="arrow" onclick="moveCarousel(-1)">‹</button>
+   <button class="arrow" onclick="moveCarousel(1)">›</button>
+  </div>
+ </div>
+</section>
+
+<section id="beneficios" class="reveal">
+ <div class="section-title">
+  <h2>Por que escolher a Oceanitz?</h2>
+  <p>Qualidade e experiência em cada detalhe.</p>
+ </div>
+ <div class="features">
+  <div class="feature"><div class="feature-icon">💧</div><h3>Pureza</h3><p>Uma experiência refrescante para acompanhar sua rotina.</p></div>
+  <div class="feature"><div class="feature-icon">🌱</div><h3>Sustentabilidade</h3><p>Uma proposta que valoriza o cuidado com o meio ambiente.</p></div>
+  <div class="feature"><div class="feature-icon">⚡</div><h3>Praticidade</h3><p>Compre online de maneira simples, rápida e intuitiva.</p></div>
+ </div>
+</section>
+
+<section class="promo reveal">
+ <h2>🔥 Oferta Especial</h2>
+ <p>Monte seu pedido e fale conosco pelo WhatsApp para finalizar sua compra.</p>
+ <button class="btn" onclick="openCart()">Comprar agora</button>
+</section>
+
+<footer>
+ <p>© 2026 Oceanitz — Experiência Premium</p>
+ <p>Contato: aguaoceanitzempresa@gmail.com</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5541999999999" target="_blank">💬 WhatsApp</a>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+ <aside class="cart">
+  <div class="cart-header">
+   <h2>Seu Carrinho</h2>
+   <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+   <div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+   <button class="checkout" onclick="checkoutWhatsApp()">Finalizar pelo WhatsApp</button>
+  </div>
+ </aside>
+</div>
+
+<div class="modal" id="productModal" onclick="closeModalOutside(event)">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <div class="modal-product-img" id="modalImg">💧</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalDescription"></p>
+  <strong class="price" id="modalPrice"></strong>
+  <br><br>
+  <button class="add-btn" style="padding:14px 25px" id="modalAdd">Adicionar ao carrinho</button>
+ </div>
+</div>
+
+<script>
+const products = [
+ {id:1,name:"Creatina Sachê",price:6.90,image:"creatina-removebg-preview.png",description:"Sachê Oceanitz com 5g de creatina. Suplemento alimentar para sua rotina de treinos."},
+ {id:2,name:"Oceanitz Guaraná",price:7.90,image:"lata_laranja-removebg-preview.png",description:"Bebida Oceanitz sabor guaraná com 473ml."},
+ {id:3,name:"Oceanitz Manga Coco",price:7.90,image:"lata_azul-removebg-preview.png",description:"Água saborizada Oceanitz de manga e coco com 473ml."}
+];
+
+let cart = JSON.parse(localStorage.getItem("oceanitzCart")) || [];
+const carousel = document.getElementById("carousel");
+
+function money(value){
+ return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function renderProducts(){
+ carousel.innerHTML = products.map(p => `
+  <article class="product">
+   <div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.description}</p>
+    <div class="price">${money(p.price)}</div>
+    <div class="product-actions">
+     <button class="add-btn" onclick="addToCart(${p.id})">Adicionar</button>
+     <button class="details-btn" onclick="openModal(${p.id})">Detalhes</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function addToCart(id){
+ const product = products.find(p=>p.id===id);
+ const item = cart.find(i=>i.id===id);
+ if(item) item.qty++;
+ else cart.push({...product,qty:1});
+ saveCart();
+ updateCart();
+ openCart();
+}
+
+function changeQty(id,change){
+ const item=cart.find(i=>i.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(i=>i.id!==id);
+ saveCart();
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(i=>i.id!==id);
+ saveCart();
+ updateCart();
+}
+
+function updateCart(){
+ const items=document.getElementById("cartItems");
+ const count=cart.reduce((sum,i)=>sum+i.qty,0);
+ const total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=money(total);
+
+ if(!cart.length){
+  items.innerHTML='<div class="empty">🛒<br><br>Seu carrinho está vazio.</div>';
+  return;
+ }
+
+ items.innerHTML=cart.map(i=>`
+  <div class="cart-item">
+   <div class="cart-item-img"><img src="${i.image}" alt="${i.name}"></div>
+   <div>
+    <h4>${i.name}</h4>
+    <small>${money(i.price)} cada</small>
+    <div class="qty">
+     <button onclick="changeQty(${i.id},-1)">−</button>
+     <span>${i.qty}</span>
+     <button onclick="changeQty(${i.id},1)">+</button>
+    </div>
+    <button class="remove" onclick="removeItem(${i.id})">Remover</button>
+   </div>
+   <strong>${money(i.price*i.qty)}</strong>
+  </div>
+ `).join("");
+}
+
+function saveCart(){
+ localStorage.setItem("oceanitzCart",JSON.stringify(cart));
+}
+
+function openCart(){
+ document.getElementById("cartOverlay").classList.add("active");
+ document.body.style.overflow="hidden";
+}
+
+function closeCart(){
+ document.getElementById("cartOverlay").classList.remove("active");
+ document.body.style.overflow="";
+}
+
+function closeCartOutside(e){
+ if(e.target.id==="cartOverlay")closeCart();
+}
+
+function moveCarousel(direction){
+ carousel.scrollBy({left:direction*330,behavior:"smooth"});
+}
+
+function openModal(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("modalImg").innerHTML=`<img src="${p.image}" alt="${p.name}">`;
+ document.getElementById("modalTitle").textContent=p.name;
+ document.getElementById("modalDescription").textContent=p.description;
+ document.getElementById("modalPrice").textContent=money(p.price);
+ document.getElementById("modalAdd").onclick=()=>{addToCart(p.id);closeModal()};
+ document.getElementById("productModal").classList.add("active");
+}
+
+function closeModal(){
+ document.getElementById("productModal").classList.remove("active");
+}
+
+function closeModalOutside(e){
+ if(e.target.id==="productModal")closeModal();
+}
+
+function checkoutWhatsApp(){
+ if(!cart.length){
+  alert("Seu carrinho está vazio!");
+  return;
+ }
+
+ const lines=cart.map(i=>`• ${i.name} x${i.qty} — ${money(i.price*i.qty)}`);
+ const total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+ const message=`Olá! Gostaria de fazer um pedido na Oceanitz:%0A%0A${lines.join("%0A")}%0A%0A*Total: ${money(total)}*`;
+ window.open(`https://wa.me/5541999999999?text=${message}`,"_blank");
+}
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("show");
+ });
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
